@@ -18,6 +18,7 @@ The second provider (Foundry) follows after Dec 6.
 | 4 | [`steps/04_multi_turn.py`](steps/04_multi_turn.py) | Multi-turn chat: the history is resent, input grows | ✅ |
 | 5 | [`steps/05_streaming.py`](steps/05_streaming.py) | Streaming, time to first token, prefill vs decode | ✅ |
 | 5b | [`steps/05b_display_experiment.py`](steps/05b_display_experiment.py) | Does summarized thinking change thinking tokens or latency? 20 runs per setting, permutation test | ✅ |
+| 5c | [`steps/05c_summary_as_input.py`](steps/05c_summary_as_input.py) | Is the thinking summary counted as input on the next turn? (No: 10 of 10 chats) | ✅ |
 | 6 | [`steps/06_call_log.py`](steps/06_call_log.py) + [`call_log.py`](steps/call_log.py) | Per-call JSONL log and summary: tokens, latency, cost, stop reasons | ✅ |
 | 7 | [`steps/07_retries.py`](steps/07_retries.py) | Retries, timeouts, rate limits (a local fake server fails on purpose) | ready to run |
 | 8 | [`steps/08_prompt_caching.py`](steps/08_prompt_caching.py) | Prompt caching: write vs read, what breaks it, multi-turn | ready to run |

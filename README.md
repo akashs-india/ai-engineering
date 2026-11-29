@@ -1,0 +1,22 @@
+# AI Engineering, Built in Public
+
+Hands-on exercises in building reliable AI systems: retrieval, agents, LLM platform
+and infra, all backed by evals.
+
+Each exercise is small, runnable, and ends with a measured result. Write-ups are on
+my blog: [sharmaakash.com/blogs](https://sharmaakash.com/blogs/)
+
+Daily notes: [learnings/](learnings/)
+
+Tools: [`tools/session_usage.py`](tools/session_usage.py) summarises token and
+prompt-cache usage from a Claude Code session transcript.
+
+## Exercises
+
+| # | Exercise | Result | Write-up |
+|---|---|---|---|
+| E01-obs | [observe coding assistants](exercises/E01-obs/) | Planned: OpenTelemetry traces from Copilot and Claude Code | |
+| E01 | [chat-cli](exercises/E01-chat-cli/) | In progress: hidden thinking was 43% of output tokens; a 50-token limit gave no answer at all; a 4-turn chat's input grew 55 → 2,105 tokens; time to first token ≈ 0.5s + hidden thinking; 77k input tokens added only 0.4s | |
+| E02 | [structured-extraction](exercises/E02-structured-extraction/) | Planned: typed extraction with structured outputs, plus the first eval | |
+| E03 | [bpe-tokenizer](exercises/E03-bpe-tokenizer/) | Planned: BPE from scratch vs a real tokenizer | |
+| E04 | [sampling](exercises/E04-sampling/) | Planned: greedy, temperature, top-k, top-p on a local model | |

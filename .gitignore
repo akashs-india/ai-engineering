@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/private/
+*.log
+
+# Per-call logs from exercises (metadata only, but local)
+logs/

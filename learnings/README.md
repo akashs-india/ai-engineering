@@ -1,8 +1,8 @@
-# Daily Learnings
+# Learnings
 
-One file per day (`YYYY-MM-DD.md`): a short summary, then details. Newest first.
+Reference pages on topics I come back to, kept up to date as I learn more. Each
+exercise also ends with a run log of what I measured (bottom of each step file).
 
-| Date | Topic |
+| Page | Topic |
 |---|---|
-| [2026-11-28](2026-11-28.md) | E01 steps 1, 4, 5 and 6: hidden thinking billed, silent truncation, resent history and thinking, streaming and time to first token, prefill vs decode, per-call logging, what LLM apps measure, metrics on Copilot, Claude vs Foundry API shapes |
-| [2026-11-27](2026-11-27.md) | How LLM APIs work, tokens, prompt caching, Copilot billing, which layer to build on, framework vs runtime vs harness, how Claude Code works (from its transcript) |
+| [Metrics for LLM applications](metrics-for-llm-apps.md) | User-experience, cost/profitability and diagnostic metrics; a symptom → where-to-look map; what to log on every call |

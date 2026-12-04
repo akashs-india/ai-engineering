@@ -6,7 +6,7 @@ and infra, all backed by evals.
 Each exercise is small, runnable, and ends with a measured result. Write-ups are on
 my blog: [sharmaakash.com/blogs](https://sharmaakash.com/blogs/)
 
-Daily notes: [learnings/](learnings/)
+Reference notes: [learnings/](learnings/) (e.g. [metrics for LLM applications](learnings/metrics-for-llm-apps.md))
 
 Tools: [`tools/session_usage.py`](tools/session_usage.py) summarises token and
 prompt-cache usage from a Claude Code session transcript.

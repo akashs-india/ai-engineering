@@ -154,3 +154,87 @@ for k, v in sorted(raw.headers.items()):
     if k.startswith("anthropic-ratelimit") or k == "retry-after":
         print(f"{k:55} {v}")
 print(f"answer     : {next(b.text for b in msg.content if b.type == 'text')!r}")
+
+
+# ---------------------------------------------------------------------------
+# RUN LOG
+# ---------------------------------------------------------------------------
+# Run 1: 2026-12-03, anthropic SDK 2.14.0, defaults unless stated
+#
+# | experiment                          | requests | gaps         | total | outcome                 |
+# |-------------------------------------|----------|--------------|-------|-------------------------|
+# | 1) 529, 529, then 200               | 3        | 0.50s, 0.81s | 1.34s | success                 |
+# | 2) 529 every time                   | 3        | 0.40s, 0.95s | 1.38s | OverloadedError (529)   |
+# | 3) 429 + retry-after: 3, then 200   | 2        | 3.00s        | 3.01s | success                 |
+# | 4) 400 bad request                  | 1        | -            | 0.00s | BadRequestError (400)   |
+# | 5) 500 + x-should-retry: false      | 1        | -            | 0.00s | InternalServerError     |
+# | 6) server 3s, timeout 1s, retries=1 | 2        | 1.47s        | 2.48s | APITimeoutError         |
+# | 7) stream 200, then error event     | 1        | -            | 0.08s | APIStatusError (200)    |
+# | 8) 529 every time, max_retries=0    | 1        | -            | 0.03s | OverloadedError (529)   |
+# Real call: limits 1,000 requests, 500k input tokens, 80k output tokens per minute.
+#
+# Observations:
+# - Retries are invisible. In 1) the server saw 3 requests, the code saw one
+#   success. Only server-side counts (or logging) reveal them, so "requests sent"
+#   and "calls my code made" are different metrics.
+# - Backoff is short: ~0.5s then ~1s (exponential with jitter, cap 8s). With the
+#   default 2 retries, the SDK gives up on a sustained overload in ~1.5s (2).
+#   A longer outage needs your own policy: a fallback model/provider, a queue, or
+#   a clear error to the user.
+# - retry-after is obeyed exactly (3.00s in 3).
+# - Only transient errors are retried: 400 is not (4), and the server can veto a
+#   retry with x-should-retry: false even on a 500 (5).
+# - The timeout is PER ATTEMPT, not per call (6): 1s attempt + 0.47s backoff +
+#   1s attempt = 2.48s. Worst-case wall time ~ (max_retries + 1) x timeout + backoffs.
+#   With defaults (10 min timeout, 2 retries) that is over 30 minutes, so set
+#   your own timeout for interactive use.
+# - A stream that fails after it starts is NOT retried (7), and the error carries
+#   status 200 because the HTTP response had already succeeded. The app must decide:
+#   retry from scratch (user may already have seen partial text) or show an error.
+# - max_retries=0 surfaces the first failure immediately (8): right when an outer
+#   layer (queue, gateway, agent loop) already retries, to avoid retries x retries.
+# - Rate limits: 1,000 RPM / 500k ITPM / 80k OTPM. Output is the tightest: at
+#   ~300 output tokens per call (thinking included), 80k OTPM is ~266 calls/min,
+#   well under 1,000 RPM. Token counts stayed at the full limit after this tiny
+#   call while requests dropped to 999: buckets refill continuously.
+# - Log the request id (req_...) with every call; it is what support asks for.
+#
+# Raw output:
+# PS C:\Development\Learning\ai-engineering\exercises\E01-chat-cli> python -m uv run python steps/07_retries.py
+# === Fake server experiments ===
+#   1) 529, 529, then 200: 3 request(s), success
+#   2) 529 every time: 3 request(s), OverloadedError (529)
+#   3) 429 with retry-after: 3, then 200: 2 request(s), success
+#   4) 400 bad request: 1 request(s), BadRequestError (400)
+#   5) 500 with x-should-retry: false: 1 request(s), InternalServerError (500)
+#   6) server takes 3s, timeout 1s, max_retries=1: 2 request(s), APITimeoutError
+#   7) stream: 200, then an error event: 1 request(s), APIStatusError (200)
+#   8) 529 every time, max_retries=0: 1 request(s), OverloadedError (529)
+#
+# | experiment | requests that arrived | gaps between them | total time | outcome |
+# |---|---|---|---|---|
+# | 1) 529, 529, then 200 | 3 | 0.50s, 0.81s | 1.34s | success |
+# | 2) 529 every time | 3 | 0.40s, 0.95s | 1.38s | OverloadedError (529) |
+# | 3) 429 with retry-after: 3, then 200 | 2 | 3.00s | 3.01s | success |
+# | 4) 400 bad request | 1 | - | 0.00s | BadRequestError (400) |
+# | 5) 500 with x-should-retry: false | 1 | - | 0.00s | InternalServerError (500) |
+# | 6) server takes 3s, timeout 1s, max_retries=1 | 2 | 1.47s | 2.48s | APITimeoutError |
+# | 7) stream: 200, then an error event | 1 | - | 0.08s | APIStatusError (200) |
+# | 8) 529 every time, max_retries=0 | 1 | - | 0.03s | OverloadedError (529) |
+#
+# === 9) Real call: request id and rate-limit headers ===
+# request-id : req_011ChgGNLJQLPyYkbFv9tjqW  (also msg._request_id: req_011ChgGNLJQLPyYkbFv9tjqW)
+# anthropic-ratelimit-input-tokens-limit                  500000
+# anthropic-ratelimit-input-tokens-remaining              500000
+# anthropic-ratelimit-input-tokens-reset                  2026-12-04T07:09:03Z
+# anthropic-ratelimit-output-tokens-limit                 80000
+# anthropic-ratelimit-output-tokens-remaining             80000
+# anthropic-ratelimit-output-tokens-reset                 2026-12-04T07:09:03Z
+# anthropic-ratelimit-requests-limit                      1000
+# anthropic-ratelimit-requests-remaining                  999
+# anthropic-ratelimit-requests-reset                      2026-12-04T07:09:02Z
+# anthropic-ratelimit-tokens-limit                        580000
+# anthropic-ratelimit-tokens-remaining                    580000
+# anthropic-ratelimit-tokens-reset                        2026-12-04T07:09:03Z
+# answer     : 'OK'
+# PS C:\Development\Learning\ai-engineering\exercises\E01-chat-cli>

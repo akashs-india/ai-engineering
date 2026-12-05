@@ -20,8 +20,9 @@ The second provider (Foundry) follows after Dec 6.
 | 5b | [`steps/05b_display_experiment.py`](steps/05b_display_experiment.py) | Does summarized thinking change thinking tokens or latency? 20 runs per setting, permutation test | ✅ |
 | 5c | [`steps/05c_summary_as_input.py`](steps/05c_summary_as_input.py) | Is the thinking summary counted as input on the next turn? (No: 10 of 10 chats) | ✅ |
 | 6 | [`steps/06_call_log.py`](steps/06_call_log.py) + [`call_log.py`](steps/call_log.py) | Per-call JSONL log and summary: tokens, latency, cost, stop reasons | ✅ |
-| 7 | [`steps/07_retries.py`](steps/07_retries.py) | Retries, timeouts, rate limits (a local fake server fails on purpose) | ready to run |
-| 8 | [`steps/08_prompt_caching.py`](steps/08_prompt_caching.py) | Prompt caching: write vs read, what breaks it, multi-turn | ready to run |
+| 7 | [`steps/07_retries.py`](steps/07_retries.py) | Retries, timeouts, rate limits (a local fake server fails on purpose) | done: retries hidden from caller; timeout is per attempt; mid-stream errors not retried; output tokens/min is the tightest limit |
+| 8 | [`steps/08_prompt_caching.py`](steps/08_prompt_caching.py) | Prompt caching: write vs read, what breaks it, multi-turn | done: reads cut input cost 90%; automatic caching misses a new question on the same system prompt; an explicit system breakpoint fixes it |
+| 8b | [`steps/08b_breakpoints.py`](steps/08b_breakpoints.py) | Explicit breakpoints: what each one buys; does a hit on the last one keep earlier entries alive? | done: new chats read the shared prefix; hits at the last breakpoint kept the shared entry alive past 5 min (control expired) |
 
 Each step file ends with a **RUN LOG** comment block: the measured results, what
 they showed, and the raw output.

@@ -1,0 +1,84 @@
+{
+  "_note": "SYNTHETIC. Three past pitches in the shape we expect to receive: the source notes, the sales team's first draft, the sales head's feedback, and the final deck. The drafts break rules on purpose; the finals follow rules.md. Slide fields: title, bullets, speaker_notes, sources.",
+  "pitches": [
+    {
+      "id": "past-01",
+      "prospect": "Marrowfield Health (fictional), 400-bed regional hospital",
+      "audience": "CIO and Director of Nursing",
+      "source_notes": "CIO: security team of 3, business hours only. Night shift saw a weird pop-up on a radiology PC last spring, nobody looked until morning. Board asked after a hospital in the news was hit. Defender on endpoints, Entra ID. HIPAA applies. Budget cycle in April.",
+      "draft_v1": [
+        {"title": "Halberd Security: Award-Winning Protection", "bullets": ["Founded 2014", "Gartner-recognised", "500+ customers worldwide"], "speaker_notes": "", "sources": []},
+        {"title": "Healthcare Is Under Attack", "bullets": ["Ransomware attacks on hospitals up 300%", "Average breach costs $10M", "Patients can die when systems go down"], "speaker_notes": "", "sources": []},
+        {"title": "Our Complete Platform", "bullets": ["MDR", "Cloud Posture", "Mailguard", "Identity Shield", "Exposure Management", "IR Retainer", "Compliance Readiness", "Awareness"], "speaker_notes": "", "sources": []},
+        {"title": "Guaranteed 24/7 Protection", "bullets": ["We guarantee you will never be breached on our watch", "Fully protected in 2 weeks"], "speaker_notes": "", "sources": []},
+        {"title": "Pricing", "bullets": ["MDR from $14 per endpoint per month", "20% off if signed this quarter"], "speaker_notes": "", "sources": []}
+      ],
+      "feedback": [
+        "Opens with us. Open with their night shift and the radiology PC.",
+        "300% and $10M: where from? Not in our proof points. Cut.",
+        "'Patients can die' is a fear tactic. The Director of Nursing will walk out.",
+        "Eight products. They told us about nights and the board. That's MDR, maybe the IR retainer.",
+        "'Guarantee you will never be breached' breaks every rule we have.",
+        "No pricing in a first meeting.",
+        "No next step."
+      ],
+      "final": [
+        {"title": "Your nights are unwatched", "bullets": ["Security team of 3, business hours", "A suspicious radiology PC sat unchecked until morning", "Your board is asking what happens next"], "speaker_notes": "Use their words from the call. Ask the Director of Nursing what a 12-hour gap means on the wards.", "sources": ["notes"]},
+        {"title": "What 24/7 coverage looks like", "bullets": ["Halberd's analysts watch Defender and Entra ID overnight", "Containment under playbooks you approve", "Median 38 minutes from alert to containment"], "speaker_notes": "Stress that it uses the Defender licences they already pay for.", "sources": ["mdr-p1", "notes"]},
+        {"title": "A hospital like yours", "bullets": ["400-bed regional hospital", "Ransomware precursor on a radiology workstation", "Contained within 40 minutes, overnight"], "speaker_notes": "Anonymised case study. Don't name the hospital.", "sources": ["cs-hospital"]},
+        {"title": "When something does happen", "bullets": ["Incident response retainer, 4-hour remote response", "Unused hours become tabletop exercises"], "speaker_notes": "Gives the board a concrete answer to 'what if we are hit'.", "sources": ["ir-p1", "ir-p2"]},
+        {"title": "Getting started", "bullets": ["Onboarding in 2 to 3 weeks on your existing agents", "Later, if useful: HIPAA readiness support through Compliance Readiness"], "speaker_notes": "HIPAA applies to them, so it's fair to mention. We prepare; we don't certify.", "sources": ["mdr-p2", "notes"]},
+        {"title": "Next step", "bullets": ["90-minute technical session with your security team", "Owner: Halberd SE + your CIO", "Proposed: the week of 9 March, ahead of April budget"], "speaker_notes": "", "sources": ["notes"]}
+      ]
+    },
+    {
+      "id": "past-02",
+      "prospect": "Tessaline Payments (fictional), 120-person payments start-up",
+      "audience": "CTO",
+      "source_notes": "All on AWS. Two enterprise prospects stalled at security review, both want SOC 2. No security hire. Engineers deploy by hand sometimes. CTO wants it done in a quarter. PCI handled by their payment processor.",
+      "draft_v1": [
+        {"title": "Why Halberd", "bullets": ["Trusted by fintech leaders", "Certifies you for SOC 2 in 6 weeks"], "speaker_notes": "", "sources": []},
+        {"title": "PCI DSS, SOC 2, ISO 27001, DORA, NIS2", "bullets": ["We cover every framework you will ever need"], "speaker_notes": "", "sources": []},
+        {"title": "Cloud Posture", "bullets": ["Fixes all AWS misconfigurations automatically"], "speaker_notes": "", "sources": []}
+      ],
+      "feedback": [
+        "We don't certify anyone, and 6 weeks is not our number. Use the 10 to 14 weeks proof point.",
+        "PCI is with their processor; DORA and NIS2 don't apply to a US start-up. Only SOC 2.",
+        "'Fixes automatically' is on the do-not-claim list.",
+        "Three slides with no story. Start with the stalled deals: that's their pain.",
+        "No next step."
+      ],
+      "final": [
+        {"title": "Two deals waiting on SOC 2", "bullets": ["Enterprise security reviews have stalled", "No dedicated security hire yet", "Target: ready within a quarter"], "speaker_notes": "Open on revenue, not security.", "sources": ["notes"]},
+        {"title": "Know your AWS baseline this week", "bullets": ["Read-only connection, set up in under an hour", "New customers' first scan: median 140 high-severity findings"], "speaker_notes": "Hand-deployed changes are exactly what drift alerts catch.", "sources": ["cloud-p2", "cloud-p1", "notes"]},
+        {"title": "A path to SOC 2 Type I", "bullets": ["Gap assessment, then a prioritised plan", "Evidence collection built in", "Typical readiness: 10 to 14 weeks"], "speaker_notes": "We prepare; the auditor certifies. Say it plainly.", "sources": ["compliance-p1"]},
+        {"title": "Done before", "bullets": ["120-person payments start-up", "SOC 2 Type I in 12 weeks", "Unblocked two enterprise deals"], "speaker_notes": "Almost their exact situation.", "sources": ["cs-payments"]},
+        {"title": "Next step", "bullets": ["Connect Cloud Posture read-only for a free baseline scan", "Owner: your CTO + Halberd SE", "Proposed: results reviewed within 2 weeks"], "speaker_notes": "", "sources": ["notes"]}
+      ]
+    },
+    {
+      "id": "past-03",
+      "prospect": "Corvane Manufacturing (fictional), mid-size manufacturer, 3 plants",
+      "audience": "Plant operations director and IT manager",
+      "source_notes": "IT manager says the scanner shows ~2,000 critical findings and they can't patch the plant floor during production. Two legacy controllers can't be patched at all. Operations director cares about uptime above everything. Interested in visibility, not a big programme.",
+      "draft_v1": [
+        {"title": "Manufacturing is the #1 most attacked industry", "bullets": ["Hackers can shut down your plant", "Act now before it's too late"], "speaker_notes": "", "sources": []},
+        {"title": "Halberd Exposure Management", "bullets": ["Finds every vulnerability in your network", "Patches everything for you"], "speaker_notes": "", "sources": []},
+        {"title": "Also consider", "bullets": ["MDR", "Mailguard", "Awareness", "Identity Shield"], "speaker_notes": "", "sources": []}
+      ],
+      "feedback": [
+        "'#1 most attacked' is not ours and the tone is pure fear. The ops director cares about uptime: talk uptime.",
+        "'Finds every vulnerability' and 'patches everything' are both on the do-not-claim list.",
+        "The 'Also consider' slide is a product dump. They said visibility, not a programme.",
+        "Use the manufacturer case study: it's their story."
+      ],
+      "final": [
+        {"title": "2,000 findings, no downtime to patch", "bullets": ["The scanner shows about 2,000 criticals", "The plant floor can't stop for patching", "Two controllers can't be patched at all"], "speaker_notes": "Their numbers, their constraint.", "sources": ["notes"]},
+        {"title": "Patch what attackers actually use", "bullets": ["Ranks findings by active exploitation", "Customers cut critical lists by a median of 85%"], "speaker_notes": "Shorter list means patching fits planned maintenance windows.", "sources": ["exposure-p1"]},
+        {"title": "A plant like yours", "bullets": ["Mid-size manufacturer, 3 plants", "1,900 critical findings down to 260 that mattered", "Patched within a quarter"], "speaker_notes": "Anonymised.", "sources": ["cs-manufacturer"]},
+        {"title": "The two controllers you can't patch", "bullets": ["Tracked as known exposures", "Prioritised for network isolation instead"], "speaker_notes": "Shows we listened to the constraint.", "sources": ["notes"]},
+        {"title": "Next step", "bullets": ["Run a scan on one plant's network", "Owner: your IT manager + Halberd SE", "Proposed: readout to the ops director within 3 weeks"], "speaker_notes": "", "sources": ["notes"]}
+      ]
+    }
+  ]
+}

@@ -17,6 +17,6 @@ prompt-cache usage from a Claude Code session transcript.
 |---|---|---|---|
 | E01-obs | [observe coding assistants](exercises/E01-obs/) | Planned: OpenTelemetry traces from Copilot and Claude Code | |
 | E01 | [chat-cli](exercises/E01-chat-cli/) | In progress: hidden thinking was 43% of output tokens; a 50-token limit gave no answer at all; a 4-turn chat's input grew 55 → 2,105 tokens; time to first token ≈ 0.5s + hidden thinking; 77k input tokens added only 0.4s | |
-| E02 | [structured-extraction](exercises/E02-structured-extraction/) | Planned: typed extraction with structured outputs, plus the first eval | |
+| E02 | [pitch-pipeline](exercises/E02-pitch-pipeline/) | In progress: messy prospect notes → reviewed pitch deck, with a golden-set eval and gated workflow improvement (synthetic data) | |
 | E03 | [bpe-tokenizer](exercises/E03-bpe-tokenizer/) | Planned: BPE from scratch vs a real tokenizer | |
 | E04 | [sampling](exercises/E04-sampling/) | Planned: greedy, temperature, top-k, top-p on a local model | |

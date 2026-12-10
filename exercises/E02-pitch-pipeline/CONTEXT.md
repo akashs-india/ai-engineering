@@ -19,9 +19,9 @@ so a new session (or another machine) can pick up without earlier chats.
   steps 1-4 is done; the code is not yet committed. Still open: the prediction
   blanks in the RUN LOGs, the holdout run, config v2, steps 5-6.
 - Learning plan agreed 2026-12-08: finish E02's learning core (config v2 + step 6)
-  BEFORE E03. After that, E03 (tokenizer, no API/work data) and E02 step 5
-  (.pptx + feedback, best built once the owner's real decks/template are seen)
-  run in parallel. Blog candidate: "my eval said 80%, the truth was 100%" + the
+  BEFORE E03. After that, E03 (tokenizer) and E02 step 5 (.pptx + feedback)
+  run in parallel. Decided 2026-12-10: no real data is coming for now, so ALL of
+  E02 is finished on synthetic data, with our own simple .pptx layout. Blog candidate: "my eval said 80%, the truth was 100%" + the
   v1 → v2 result.
 
 ## Next session plan (config v2 + step 6)
@@ -45,9 +45,11 @@ so a new session (or another machine) can pick up without earlier chats.
    root README with the measured result.
 Remember n=5 dev / 3 holdout: a difference of one case is 20-33 points.
 
-- The requirement owner sync is pending. Expected real data: past pitches with the
-  sales team's first draft, the sales head's version after feedback, and maybe the
-  data the team had. Open questions for them are in the design doc.
+- No real data (2026-12-10): E02 is completed on synthetic data. If real past
+  pitches ever arrive, they go in gitignored `data/private/` (PITCH_DATA_DIR) and
+  the same eval reruns on them. Known synthetic weak spots: we wrote the labels
+  ourselves (step 3 found errors in 2 finals), notes are tidier than real ones,
+  and n=8 is small.
 
 ## Decisions so far
 - Fixed chain (extract → generate → review → revise) plus a capped revise loop;

@@ -10,3 +10,6 @@ data/private/
 
 # Per-call logs from exercises (metadata only, but local)
 logs/
+
+# Pipeline outputs from exercises (generated decks, eval results)
+exercises/*/out/

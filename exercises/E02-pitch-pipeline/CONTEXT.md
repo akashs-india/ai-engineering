@@ -7,7 +7,44 @@ so a new session (or another machine) can pick up without earlier chats.
 - E02 was re-scoped from incident extraction to a **cybersecurity sales pitch
   pipeline**: the owner's real problem, used to learn E02's concepts. The plan,
   steps and data are in `README.md`; the design is in the doc linked there.
-- Synthetic data is done (`data/synthetic/`). Next: step 1, `steps/01_extract.py`.
+- Steps 1-4 done (2026-12-06): extract, generate (cached prefix), review + revise
+  (calibrated), eval runner. Modules: data_io, models, llm, checks, pipeline,
+  evaluate. Next: config v2 = a separate `coaching` field on Slide (speaker notes
+  mixed spoken text with rep coaching, causing every false alarm so far), then
+  step 5 (feedback) and step 6 (compare configs with the gate).
+- 2026-12-07: owner walked through the built pipeline (trace of eval case g03
+  station by station, the module layers, then the code of models, llm, pipeline,
+  checks and evaluate), plus parts of the code in the editor. Walkthrough page:
+  https://claude.ai/artifact/P9gcoYM77nNuYfmve5pHxT (synthetic data only). Understanding of
+  steps 1-4 is done; the code is not yet committed. Still open: the prediction
+  blanks in the RUN LOGs, the holdout run, config v2, steps 5-6.
+- Learning plan agreed 2026-12-08: finish E02's learning core (config v2 + step 6)
+  BEFORE E03. After that, E03 (tokenizer, no API/work data) and E02 step 5
+  (.pptx + feedback, best built once the owner's real decks/template are seen)
+  run in parallel. Blog candidate: "my eval said 80%, the truth was 100%" + the
+  v1 → v2 result.
+
+## Next session plan (config v2 + step 6)
+1. Config v2 = `coaching: str` on `Slide` (private notes for the rep; never
+   shown or said). Places that change together:
+   - `models.py` Slide (+ field description: what goes in speaker_notes vs coaching)
+   - `pipeline.py` GENERATE_INSTRUCTIONS (where coaching goes) and
+     REVIEW_INSTRUCTIONS (H9/H2 wording that today excuses coaching in notes)
+   - `evaluate.py` deck_text (line ~16): assertions read title + bullets +
+     speaker_notes, never coaching
+   - `checks.py` already reads slide text only: no change expected
+   Design point to decide first: v1 and v2 must BOTH be runnable for a fair
+   comparison (same day, same cases). So the config selects the schema and
+   prompts (e.g. `run(notes, label, config=...)` with DeckV1/DeckV2), instead of
+   editing v1 in place. Re-run v1 rather than reuse the 2026-12-06 file.
+2. `steps/06_compare.py`: run champion (v1) and challenger (v2) on dev, table of
+   metric deltas per case, then the gate: holdout run for the challenger, rules
+   written BEFORE looking (e.g. hard pass not lower, assertions not lower, cost
+   ≤ +20%). Print PROMOTE / REJECT; a person approves.
+3. Fill the PREDICT blanks in RUN LOGs (0b, 01-04); update the E02 line in the
+   root README with the measured result.
+Remember n=5 dev / 3 holdout: a difference of one case is 20-33 points.
+
 - The requirement owner sync is pending. Expected real data: past pitches with the
   sales team's first draft, the sales head's version after feedback, and maybe the
   data the team had. Open questions for them are in the design doc.

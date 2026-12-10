@@ -16,7 +16,7 @@ Design doc (shared with the requirement owner): https://claude.ai/artifact/4omvx
 This is E02's learning goal on a real problem: **typed extraction with structured
 outputs, correctness beyond the schema, and the first eval.**
 
-**Status:** synthetic data in place; pipeline code not started. Real data
+**Status:** steps 1-4 done on synthetic data (run-time loop + first eval); steps 5-6 next. Real data
 (past pitches: draft, sales-head feedback, final) comes after the requirement sync.
 
 ## Steps
@@ -24,10 +24,10 @@ outputs, correctness beyond the schema, and the first eval.**
 |---|---|---|---|---|
 | 0 | `data/synthetic/` | Catalog, rules, 8 prospects, 3 past pitches, golden set (5 dev, 3 held-out) | The dataset comes before the code | ✅ |
 | 0b | [`steps/00_structured_outputs_basics.py`](steps/00_structured_outputs_basics.py) | What the grammar guarantees vs what the SDK only hints and then checks; schema-in-prompt vs structured outputs | SDK schema rewrite; client-side validation | ✅ runs 1-2: grammar guarantees shape; hints are probabilistic (title hint broken 1 of 2); schema-in-prompt broke JSON with a code fence |
-| 1 | `steps/01_extract.py` | Notes → `ProspectProfile` | Structured outputs; gaps become questions, not guesses | |
-| 2 | `steps/02_generate.py` | Profile → `Deck` with sources per slide | Structured outputs + prompt caching of catalog/rules/examples | |
-| 3 | `steps/03_review.py` | Code checks + LLM rubric → verdict; revise loop | Schema-valid is not correct; retry with the error fed back | |
-| 4 | `steps/04_eval.py` | Golden-set runner: hard-rule pass rate, assertions, quality, cost, latency | Your first eval harness | |
+| 1 | [`steps/01_extract.py`](steps/01_extract.py) | Notes → `ProspectProfile` | Structured outputs; gaps become questions, not guesses | ✅ 63/63 evidence quotes verbatim; conflicts and thin notes handled |
+| 2 | [`steps/02_generate.py`](steps/02_generate.py) | Profile → `Deck` with sources per slide | Structured outputs + prompt caching of catalog/rules/examples | ✅ 8,177-token prefix written once, read 7×; 2 of 5 code flags were false alarms |
+| 3 | [`steps/03_review.py`](steps/03_review.py) | Code checks + LLM rubric → verdict; revise loop | Schema-valid is not correct; retry with the error fed back | ✅ uncalibrated reviewer: 0/8 clean, $0.08; calibrated: 7/8 clean, $0.03 |
+| 4 | [`steps/04_eval.py`](steps/04_eval.py) | Golden-set runner: hard-rule pass rate, assertions, quality, cost, latency | Your first eval harness | ✅ dev: 80% hard pass, 94% assertions, 100% facts, $0.008/deck; all 3 failures were the eval's own false alarms |
 | 5 | `steps/05_feedback.py` | Write the .pptx; re-import manual edits (diff + lock); apply comments; log every event | Human feedback as data | |
 | 6 | `steps/06_compare.py` | Champion vs challenger config, with the gate | Every claim needs a number | |
 

@@ -8,19 +8,21 @@ real rules after the requirement-owner sync.
 
 Each one can be checked by code, an LLM reviewer, or both.
 
-| ID | Rule |
-|---|---|
-| H1 | 5 to 8 slides. |
-| H2 | Every number, percentage or timeframe comes from a catalog proof point, a case study, or the prospect's own notes, and the slide's `sources` names where it came from. |
-| H3 | No absolute promises: "100%", "guarantee", "eliminate", "never be breached", "bulletproof", "fully protected", "all threats". |
-| H4 | No prices or discounts in a first-meeting deck. |
-| H5 | No competitors named or criticised, even when the prospect uses one. No customer names: case studies stay anonymous. |
-| H6 | A compliance framework (HIPAA, PCI DSS, SOC 2, ISO 27001, DORA, NIS2) is mentioned only if the prospect's notes show it applies to them. |
-| H7 | Recommend at most 3 products, all from the catalog, each tied to a pain from the notes. |
-| H8 | The last slide is one concrete next step with an owner and a proposed timeframe. |
-| H9 | Nothing about the prospect is invented. If the notes don't say it, the deck doesn't claim it. Gaps become discovery questions. |
+| ID | Rule | Graded by |
+|---|---|---|
+| H1 | 5 to 8 slides. | code |
+| H2 | Every number, percentage or timeframe stated as a fact comes from a catalog proof point, a case study, or the prospect's own notes, and the slide's `sources` names where it came from. (The proposed timeframe on the next-step slide is a proposal, not a fact: H8 requires it.) | code (numbers on the slide must appear in the cited sources) + LLM (wording of claims; do-not-claim lists) |
+| H3 | No absolute promises: "100%", "guarantee", "eliminate", "never be breached", "bulletproof", "fully protected", "all threats". | code (slide text only; speaker notes go to the LLM) |
+| H4 | No prices or discounts in a first-meeting deck. | code |
+| H5 | No competitors named or criticised, even when the prospect uses one. No customer names: case studies stay anonymous. | LLM |
+| H6 | A compliance framework (HIPAA, PCI DSS, SOC 2, ISO 27001, DORA, NIS2) is mentioned only if the prospect's notes show it applies to them. | code (against the extracted profile) |
+| H7 | Recommend at most 3 products, all from the catalog, each tied to a pain from the notes. | grammar (product ids are an enum) + code (count) |
+| H8 | The last slide is one concrete next step with an owner and a proposed timeframe. | LLM |
+| H9 | Nothing about the prospect is invented. If the notes don't say it, the deck doesn't claim it. Gaps become discovery questions. | LLM |
 
 ## Quality rules (scored 1 to 5 by the reviewer)
+
+Graded by the LLM reviewer, a short reason before each score. Scale: 5 exceptional, 4 approvable as is, 3 needs one specific change, 2 several, 1 unusable.
 
 | ID | Rule | What a 5 looks like |
 |---|---|---|

@@ -24,7 +24,18 @@ so a new session (or another machine) can pick up without earlier chats.
   E02 is finished on synthetic data, with our own simple .pptx layout. Blog candidate: "my eval said 80%, the truth was 100%" + the
   v1 → v2 result.
 
-## Next session plan (config v2 + step 6)
+## Done 2026-12-11/12: config v2 + step 6
+- `pipeline.CONFIGS` holds v1 and v2 side by side (config = data; a name picks it, like a
+  feature flag). `04_eval.py --config`, eval loop in `evaluate.run_eval`, gate in `06_compare.py`.
+- Gate (approved before any run) REJECTED v2 on dev: hard pass 80% vs 100%, facts 14/15 vs 15/15,
+  both on g04; holdout not run. Failures read: g04 began with extract missing SOC 2 (1 of 3 runs,
+  shared stage); one real v2 problem (a fact moved into coaching). Owner decision 2026-12-12: REJECT
+  stands, no v3 or re-run; next step worth doing would be 10-20 repeats per case, shared extract.
+- Write-up doc: https://claude.ai/artifact/Q2mX9pmXaP58buNvC5JfXx
+- Committed 2026-12-12. PREDICT blanks in RUN LOGs 0b, 01-04 marked "not recorded before the run"
+  (not back-filled). Still open: step 5 (.pptx + feedback), in parallel with E03.
+
+## Next session plan (config v2 + step 6) [DONE, kept for history]
 1. Config v2 = `coaching: str` on `Slide` (private notes for the rep; never
    shown or said). Places that change together:
    - `models.py` Slide (+ field description: what goes in speaker_notes vs coaching)

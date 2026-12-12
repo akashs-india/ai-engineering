@@ -127,7 +127,7 @@ print(f"Total: ${cost(spent):.4f}, {len(spent)} calls, {time.perf_counter() - st
 # Part A expected: fail all 3 drafts (did, every run) and pass all 3 finals (never).
 #
 # Observations:
-# - Predictions: ______ (does the reviewer pass the 3 finals? clean decks after the loop?)
+# - Predictions (does the reviewer pass the 3 finals? clean decks after the loop?): not recorded before the run (marked 2026-12-12: one written after seeing the result would not be a prediction).
 # - Run 1 is the lesson of this step: an UNCALIBRATED reviewer made the loop worse
 #   than useless. It failed every approved final, scored nothing above the
 #   threshold, and the revise loop churned (p01: 2 -> 1 -> 6 problems): 49 calls,

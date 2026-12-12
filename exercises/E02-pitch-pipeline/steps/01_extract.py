@@ -94,7 +94,7 @@ print(f"Total: ${total_cost:.4f}, {time.perf_counter() - start:.0f}s for {len(ro
 # Cost: $0.0104 and $0.0100 for 8 prospects (~$0.0013 each), 76-86 s. 0 retries.
 #
 # Observations:
-# - Predictions: ______ (exact quotes? p08 employees?)
+# - Predictions (exact quotes? p08 employees?): not recorded before the run (marked 2026-12-12: one written after seeing the result would not be a prediction).
 # - Grounding held completely: every evidence quote, 63 over two runs, is a
 #   verbatim substring of the notes. The instruction "copy character for character"
 #   plus a field description was enough on these notes; the code check is what

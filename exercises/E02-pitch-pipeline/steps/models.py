@@ -77,6 +77,37 @@ class Deck(BaseModel):
         description="Questions for the meeting, covering the profile's open questions")
 
 
+# ---------------------------------------------------------------- config v2 (step 6)
+# v1's speaker_notes mixed two things: what the rep SAYS, and private advice TO the
+# rep ("do not imply we do TLPT"). No check can tell them apart afterwards, which
+# caused every false alarm in steps 2 and 4. v2 gives each its own field.
+# Slide/Deck above stay exactly as they were: v1 must still run, unchanged, for step 6.
+class SlideV2(BaseModel):
+    title: str
+    bullets: list[str] = Field(description="2 to 4 bullets, under 40 words in total")
+    speaker_notes: str = Field(
+        description="Only what the rep SAYS aloud to the prospect on this slide, in full "
+                    "sentences. Never instructions or advice to the rep")
+    coaching: str = Field(
+        description="Private advice to the rep, never shown or said: what to stress, what "
+                    "to ask, what to avoid and why. Empty string if none")
+    sources: list[SourceId] = Field(
+        description="Ids of everything this slide's claims rely on: catalog products, proof "
+                    "points, case studies, or 'notes' for the prospect's own notes")
+
+
+class DeckV2(BaseModel):
+    recommended_products: list[ProductId] = Field(
+        description="1 to 3 product ids, each tied to a pain from the notes; empty only if "
+                    "the notes are too thin to recommend anything")
+    slides: list[SlideV2] = Field(description="5 to 8 slides; the last one is the next step")
+    discovery_questions: list[str] = Field(
+        description="Questions for the meeting, covering the profile's open questions")
+
+
+DECK_SCHEMAS = {"Deck": Deck, "DeckV2": DeckV2}  # a config names its schema by key
+
+
 # ---------------------------------------------------------------- step 3: review
 class RuleCheck(BaseModel):
     rule: Literal["H2", "H5", "H8", "H9"]

@@ -138,7 +138,7 @@ show("D) schema in the system prompt only (no output_config)", final, rec)
 # | B   | asks for 10 slides  | title 62 chars, slide_count 8, audience "cfo"         | FAILED   |
 #
 # Observations:
-# - Prediction for B: ______ (fill in what you expected before the run)
+# - Prediction for B: not recorded before the run (marked 2026-12-12: one written after seeing the result would not be a prediction).
 # - Experiment 0: the rewrite removed maxLength, minimum and maximum, moved them into
 #   the descriptions ("{maxLength: 60}", "{maximum: 8, minimum: 5}"), kept the enum,
 #   and added additionalProperties: false. Exactly the documented steps.
@@ -178,7 +178,7 @@ show("D) schema in the system prompt only (no output_config)", final, rec)
 # | D   | schema in system prompt only        | right values, wrapped in ```json fences      | FAILED: not JSON |
 #
 # Observations:
-# - Prediction for C: ______
+# - Prediction for C: not recorded before the run (marked 2026-12-12: one written after seeing the result would not be a prediction).
 # - B is a coin flip on the length hint: run 1 broke it (62 chars), run 2 didn't
 #   (47). n=2, so no rate yet, but hints are clearly probabilistic. The RANGE hint
 #   won both times: asked for 10 slides, got 8 (2 of 2), and 8 again in C and D.

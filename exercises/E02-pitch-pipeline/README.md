@@ -16,8 +16,8 @@ Design doc (shared with the requirement owner): https://claude.ai/artifact/4omvx
 This is E02's learning goal on a real problem: **typed extraction with structured
 outputs, correctness beyond the schema, and the first eval.**
 
-**Status:** steps 1-4 done on synthetic data (run-time loop + first eval); steps 5-6 next. Real data
-(past pitches: draft, sales-head feedback, final) comes after the requirement sync.
+**Status:** steps 1-4 and 6 done on synthetic data (run-time loop, first eval, champion vs challenger
+with a gate); step 5 (.pptx + feedback) next. No real data for now: E02 is finished on synthetic data.
 
 ## Steps
 | Step | File | What | E02 concept | Status |
@@ -29,7 +29,7 @@ outputs, correctness beyond the schema, and the first eval.**
 | 3 | [`steps/03_review.py`](steps/03_review.py) | Code checks + LLM rubric → verdict; revise loop | Schema-valid is not correct; retry with the error fed back | ✅ uncalibrated reviewer: 0/8 clean, $0.08; calibrated: 7/8 clean, $0.03 |
 | 4 | [`steps/04_eval.py`](steps/04_eval.py) | Golden-set runner: hard-rule pass rate, assertions, quality, cost, latency | Your first eval harness | ✅ dev: 80% hard pass, 94% assertions, 100% facts, $0.008/deck; all 3 failures were the eval's own false alarms |
 | 5 | `steps/05_feedback.py` | Write the .pptx; re-import manual edits (diff + lock); apply comments; log every event | Human feedback as data | |
-| 6 | `steps/06_compare.py` | Champion vs challenger config, with the gate | Every claim needs a number | |
+| 6 | [`steps/06_compare.py`](steps/06_compare.py) | Champion vs challenger config, with the gate | Every claim needs a number | ✅ v2 (separate `coaching` field) REJECTED by the gate: assertions 97% vs 94%, but hard pass 80% vs 100% and facts 14/15 vs 15/15, all on one case (g04) whose failure began in the shared extract step. Write-up: https://claude.ai/artifact/Q2mX9pmXaP58buNvC5JfXx |
 
 ## Data (all synthetic: fictional vendor, prospects and numbers)
 - [`data/synthetic/catalog.json`](data/synthetic/catalog.json): 8 products with proof points and what may not be claimed; 3 anonymised case studies.

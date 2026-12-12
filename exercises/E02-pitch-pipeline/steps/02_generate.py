@@ -81,7 +81,7 @@ print(f"Total: ${sum(x['cost_usd'] or 0 for *_, recs in rows for x in recs):.4f}
 # Total $0.0191 for 8 decks (~$0.0024 each), 150 s.
 #
 # Observations:
-# - Predictions: ______ (cache reads? decks passing first time?)
+# - Predictions (cache reads? decks passing first time?): not recorded before the run (marked 2026-12-12: one written after seeing the result would not be a prediction).
 # - Caching worked exactly as E01 step 8 predicts: call 1 wrote the 8,177-token
 #   prefix (instructions + catalog + rules + past pitches); calls 2-8 read all of
 #   it. Only the ~0.6-1.7k tokens after the breakpoint (notes + profile) were

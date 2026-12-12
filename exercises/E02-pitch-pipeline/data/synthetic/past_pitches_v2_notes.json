@@ -1,0 +1,41 @@
+{
+  "_note": "SYNTHETIC. Config v2 only. The approved final decks of past_pitches.json with each slide's speaker_notes split by hand into what the rep SAYS (speaker_notes) and private advice TO the rep (coaching). One entry per final slide, in order. Every original note is kept, in coaching; the spoken lines only restate what is on the slide or in the source notes, so no new claims or numbers are added. past_pitches.json itself is unchanged, so config v1 sees exactly what it saw before.",
+  "past-01": [
+    {"speaker_notes": "You told us your team of three covers business hours, and that a suspicious radiology PC waited until morning before anyone looked. Your board is now asking what happens next time.",
+     "coaching": "Use their words from the call. Ask the Director of Nursing what a 12-hour gap means on the wards."},
+    {"speaker_notes": "Our analysts watch the Defender and Entra ID you already run, overnight, and contain threats under playbooks you approve.",
+     "coaching": "Stress that it uses the Defender licences they already pay for."},
+    {"speaker_notes": "Another regional hospital of about your size had a ransomware precursor on a radiology workstation. It was contained within 40 minutes, overnight.",
+     "coaching": "Anonymised case study. Don't name the hospital."},
+    {"speaker_notes": "If something does get through, the retainer gives you remote response within four hours, and hours you don't use become tabletop exercises.",
+     "coaching": "Gives the board a concrete answer to 'what if we are hit'."},
+    {"speaker_notes": "Onboarding takes two to three weeks on the agents you already have. Later, if it helps, we can support your HIPAA readiness.",
+     "coaching": "HIPAA applies to them, so it's fair to mention. We prepare; we don't certify."},
+    {"speaker_notes": "We'd suggest a 90-minute technical session with your security team, the week of 9 March, ahead of your April budget.",
+     "coaching": ""}
+  ],
+  "past-02": [
+    {"speaker_notes": "Two enterprise deals are waiting on your SOC 2 security reviews, and you'd like to be ready within a quarter.",
+     "coaching": "Open on revenue, not security."},
+    {"speaker_notes": "A read-only connection to AWS takes under an hour and shows your baseline this week, including drift from changes deployed by hand.",
+     "coaching": "Hand-deployed changes are exactly what drift alerts catch."},
+    {"speaker_notes": "We start with a gap assessment and a prioritised plan, and collect evidence as we go. Readiness typically takes 10 to 14 weeks; the audit itself is done by your auditor.",
+     "coaching": "We prepare; the auditor certifies. Say it plainly."},
+    {"speaker_notes": "A 120-person payments company in a very similar position reached SOC 2 Type I in 12 weeks, which unblocked two enterprise deals.",
+     "coaching": "Almost their exact situation."},
+    {"speaker_notes": "The simplest next step is a free baseline scan with Cloud Posture, read-only, with the results reviewed together within two weeks.",
+     "coaching": ""}
+  ],
+  "past-03": [
+    {"speaker_notes": "Your scanner shows about 2,000 critical findings, the plant floor can't stop for patching, and two controllers can't be patched at all.",
+     "coaching": "Their numbers, their constraint."},
+    {"speaker_notes": "Exposure Management ranks findings by what attackers are actually exploiting, so the list you patch is much shorter and fits your planned maintenance windows.",
+     "coaching": "Shorter list means patching fits planned maintenance windows."},
+    {"speaker_notes": "A manufacturer with three plants went from 1,900 critical findings to the 260 that mattered, and patched them within a quarter.",
+     "coaching": "Anonymised."},
+    {"speaker_notes": "For the two controllers you can't patch, we track them as known exposures and look at isolating them on the network instead.",
+     "coaching": "Shows we listened to the constraint."},
+    {"speaker_notes": "We'd suggest scanning one plant's network first, with a readout to the operations director within three weeks.",
+     "coaching": ""}
+  ]
+}

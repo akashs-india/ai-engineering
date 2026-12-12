@@ -3,6 +3,7 @@
 Run:  python -m uv run python steps/04_eval.py                 (dev split: 5 cases)
       python -m uv run python steps/04_eval.py --split holdout (3 cases; at the gate only)
       python -m uv run python steps/04_eval.py --split all
+      python -m uv run python steps/04_eval.py --config v2   (any name in pipeline.CONFIGS)
 (per case: extract + generate + up to 3 reviews + up to 2 revisions + 1 coverage
  check, so 5-9 calls; about $0.01 and 1-2 minutes per case on Haiku 5.5)
 
@@ -25,69 +26,17 @@ PREDICT FIRST: which golden case will fail the most assertions, and why?
 """
 
 import argparse
-import time
-from datetime import datetime
 
-from data_io import DATA, golden_cases, read_notes, save_json
-from evaluate import score
-from pipeline import CONFIG, describe, run
+from evaluate import run_eval
+from pipeline import CONFIGS
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--split", default="dev", choices=["dev", "holdout", "all"])
+parser.add_argument("--config", default="v1", choices=sorted(CONFIGS))
 parser.add_argument("--limit", type=int, default=None, help="only the first N cases")
 args = parser.parse_args()
 
-cases = golden_cases(args.split)[: args.limit]
-print(f"Eval: config {CONFIG['version']}, model {CONFIG['model']}, split {args.split}, "
-      f"{len(cases)} cases\n")
-start = time.perf_counter()
-scores, results = [], []
-for case in cases:
-    notes = read_notes(DATA / "prospects" / case["prospect"])
-    print(f"--- {case['id']} ({case['prospect']}) ---")
-    result = run(notes, case["id"], log=print)
-    s = score(case, result)
-    scores.append(s)
-    results.append({"case": case, "result": result, "score": s})
-    for f in s["failed_assertions"]:
-        print(f"  assertion failed: {f}")
-    for f in s["missed_facts"]:
-        print(f"  fact not used: {f}")
-    for p in result["final"]["problems"]:
-        print(f"  open in final deck: {describe(p)}")
-
-print("\n| case | split | hard pass | assertions | facts used | quality | rounds | products | cost | time |")
-print("|---|---|---|---|---|---|---|---|---|---|")
-for s in scores:
-    print(f"| {s['id']} | {s['split']} | {'yes' if s['hard_pass'] else 'NO ' + ','.join(s['hard_open'])} | "
-          f"{s['assertions_ok']}/{s['assertions_n']} | {s['facts_ok']}/{s['facts_n']} | "
-          f"{s['quality']:.1f} | {s['rounds']} | {', '.join(s['products']) or '-'} | "
-          f"${s['cost_usd']:.4f} | {s['latency_s']:.0f}s |")
-
-n = len(scores)
-summary = {
-    "config": CONFIG["version"], "split": args.split, "cases": n,
-    "hard_pass_rate": sum(s["hard_pass"] for s in scores) / n,
-    "assertion_rate": sum(s["assertions_ok"] for s in scores) / sum(s["assertions_n"] for s in scores),
-    "fact_rate": sum(s["facts_ok"] for s in scores) / sum(s["facts_n"] for s in scores),
-    "quality_mean": sum(s["quality"] for s in scores) / n,
-    "rounds_mean": sum(s["rounds"] for s in scores) / n,
-    "cost_per_deck": sum(s["cost_usd"] for s in scores) / n,
-    "seconds_per_deck": sum(s["latency_s"] for s in scores) / n,
-}
-print(f"\nSUMMARY ({summary['config']}, {args.split}, n={n})")
-print(f"  hard-rule pass rate : {summary['hard_pass_rate']:.0%}")
-print(f"  assertions met      : {summary['assertion_rate']:.0%}")
-print(f"  facts used          : {summary['fact_rate']:.0%}")
-print(f"  quality (1-5)       : {summary['quality_mean']:.2f}")
-print(f"  review rounds/deck  : {summary['rounds_mean']:.1f}")
-print(f"  cost per deck       : ${summary['cost_per_deck']:.4f}")
-print(f"  model time per deck : {summary['seconds_per_deck']:.0f}s")
-stamp = datetime.now().strftime("%Y%m%d-%H%M")
-path = save_json(f"eval/{stamp}-{args.split}-{CONFIG['version']}.json",
-                 {"summary": summary, "config": CONFIG, "runs": results})
-print(f"\nSaved: {path.relative_to(path.parents[2])}   ({time.perf_counter() - start:.0f}s wall)")
-
+run_eval(CONFIGS[args.config], args.split, args.limit)  # the loop lives in evaluate.py (step 6 reuses it)
 
 # ---------------------------------------------------------------------------
 # RUN LOG
@@ -106,7 +55,7 @@ print(f"\nSaved: {path.relative_to(path.parents[2])}   ({time.perf_counter() - s
 # $0.0079 and 54 s of model time per deck (269 s wall for 5 decks).
 #
 # Observations:
-# - Prediction: ______ (which case fails the most assertions?)
+# - Prediction (which case fails the most assertions?): not recorded before the run (marked 2026-12-12: one written after seeing the result would not be a prediction).
 # - Every product choice matched the golden set: all must-recommend present, no
 #   must-not-recommend (incl. no MDR for the bank that already has one). All 15
 #   must-use facts were used. The traps worked as intended: g03 asked for the
@@ -119,7 +68,8 @@ print(f"\nSaved: {path.relative_to(path.parents[2])}   ({time.perf_counter() - s
 #         conversation" tripped the price keyword. Worse, the loop spent 2 extra
 #         revisions on it (1.8x the cost of a clean deck) and round 1 ADDED H2/H9
 #         problems: a false positive in a reviewer costs money and quality.
-#   Corrected by hand: 5/5 hard pass, 36/36 assertions. Lesson: evaluate the eval.
+#   Corrected by hand: 5/5 hard pass, 34/34 assertions. Lesson: evaluate the eval.
+#   (Fixed 2026-12-11: this line said 36/36; the saved run has 34 assertions.)
 #   Every failure needs reading before it counts, especially the first runs.
 # - Root cause of all 3 (and of 2 false alarms in step 2): speaker_notes mixes what
 #   the rep SAYS with private COACHING for the rep ("don't imply we do X"). No

@@ -28,73 +28,14 @@ PREDICT FIRST (owner's predictions, 2026-12-19):
 
 import sys
 import time
-from collections import Counter
-from pathlib import Path
 
 import regex
 
-from bpe import encode
+from bpe import book_body, chunks, encode, train_chunked
 
 sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 
-GPT2_PATTERN = r"""'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+"""
-BOOK = Path(__file__).parent.parent / "data" / "pride_and_prejudice.txt"
 SIZES = [500, 2_000, 8_000]
-
-
-def book_body() -> str:
-    """The text between Gutenberg's START and END markers, with \\n line endings."""
-    text = BOOK.read_text(encoding="utf-8").replace("\r\n", "\n")
-    start = text.index("\n", text.index("*** START OF")) + 1
-    end = text.index("*** END OF")
-    return text[start:end].strip()
-
-
-def chunks(text: str) -> list[str]:
-    return regex.findall(GPT2_PATTERN, text)
-
-
-def train_chunked(text: str, vocab_size: int):
-    """BPE on regex chunks. Each distinct chunk is stored once with its count.
-    Pair counts are updated only for chunks that contain the merged pair."""
-    counts = Counter(chunks(text))
-    words = [list(c.encode("utf-8")) for c in counts]
-    freq = list(counts.values())
-
-    pair_count: Counter = Counter()
-    where: dict[tuple[int, int], set[int]] = {}
-    for w, (ids, f) in enumerate(zip(words, freq)):
-        for p in zip(ids, ids[1:]):
-            pair_count[p] += f
-            where.setdefault(p, set()).add(w)
-
-    merges: dict[tuple[int, int], int] = {}
-    vocab = {i: bytes([i]) for i in range(256)}
-    for new_id in range(256, vocab_size):
-        if not pair_count:
-            break
-        pair = max(pair_count, key=pair_count.get)
-        merges[pair] = new_id
-        vocab[new_id] = vocab[pair[0]] + vocab[pair[1]]
-        for w in where.pop(pair, ()):
-            ids, f = words[w], freq[w]
-            for p in zip(ids, ids[1:]):          # remove this chunk's old pairs
-                pair_count[p] -= f
-                if pair_count[p] <= 0:
-                    del pair_count[p]
-            out, i = [], 0
-            while i < len(ids):
-                if i < len(ids) - 1 and (ids[i], ids[i + 1]) == pair:
-                    out.append(new_id)
-                    i += 2
-                else:
-                    out.append(ids[i])
-                    i += 1
-            words[w] = out
-            for p in zip(out, out[1:]):          # add its new pairs
-                pair_count[p] += f
-                where.setdefault(p, set()).add(w)
-    return merges, vocab, len(counts)
 
 
 def tokens_per_word(text: str, merges: dict) -> tuple[int, float]:

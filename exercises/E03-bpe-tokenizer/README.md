@@ -3,7 +3,7 @@
 **Goal:** understand where tokens come from by training a byte-pair-encoding
 (BPE) tokenizer from scratch, then compare it with a real one.
 
-**Status:** steps 1-4 done (2026-12-19); steps 5-6 next. Run any step with
+**Status:** steps 1-5 done (2026-12-19); step 6 next. Run any step with
 `python -m uv run python steps/<file>.py` (no API calls). Shared code: `steps/bpe.py`.
 
 ## Steps
@@ -40,6 +40,7 @@ decode, where garbage output comes from): https://claude.ai/artifact/LtPLJP4wsDa
 | 3 | decode(encode(x)) == x for all 6 texts incl. Hindi, emoji, code. encode(decode(ids)) != ids for invalid UTF-8 ([224,164] -> � -> [239,191,189]) and non-canonical ids ([32,116] -> [256]). New text compresses only as well as it overlaps the training text |
 | 3b | Where � comes from in practice (demo, no predictions): max_tokens cut, chunking by token count, per-token display, naive streaming, invalid generation; Ã© is a codec error, not the tokenizer; [UNK] only without byte fallback |
 | 4 | Held-out tokens/word: bytes 5.73, vocab 500 2.67, 2k 1.70, 8k 1.40 (predicted 4.5/3.5/2.7). Diminishing returns (-0.97 then -0.30 per 4x). Regex pre-split: 0 tokens cross a word; 7,744 merges in 2.4s on 9,321 distinct chunks. Curly ’ breaks the 's rule |
+| 5 | Book tokenizer on other text, chars/token: book 4.04, modern prose 3.33, code 1.94, JSON 1.31, Hindi 0.39 (one token per BYTE, 0 Devanagari merges; the regex also cuts words at vowel signs), emoji 0.26. Indents = 2 tokens, not 1 |
 
 Learned so far:
 - Text -> IDs -> text is always lossless with a byte-level tokenizer; IDs -> text -> IDs
@@ -48,3 +49,5 @@ Learned so far:
 - A few hundred tokens cover most running English (Zipf), so small vocabs already
   compress well and each 4x of vocab buys less. The regex pre-split is part of
   training and encoding: merges never join two words.
+- Price follows similarity to the training data. Text the tokenizer never saw
+  falls back to bytes: Hindi 3 tokens per letter, emoji 4.

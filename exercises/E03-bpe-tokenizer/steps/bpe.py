@@ -135,3 +135,28 @@ def train_chunked(text: str, vocab_size: int):
                 pair_count[p] += f
                 where.setdefault(p, set()).add(w)
     return merges, vocab, len(counts)
+
+
+# --- Step 5/6: short synthetic samples of other kinds of text ---
+
+SAMPLES = {
+    "modern prose": (
+        "The startup shipped a new mobile app last week. Users can now upload photos, "
+        "track their orders, and chat with support from their phones. Early reviews "
+        "praise the clean design, but some people reported that notifications arrive late."
+    ),
+    "Python code": (
+        "def total_price(items, tax_rate=0.08):\n"
+        "    subtotal = 0\n"
+        "    for item in items:\n"
+        "        if item[\"qty\"] > 0:\n"
+        "            subtotal += item[\"price\"] * item[\"qty\"]\n"
+        "    return round(subtotal * (1 + tax_rate), 2)\n"
+    ),
+    "JSON": (
+        '{\n  "user": {"id": 4821, "name": "Priya", "email_verified": true},\n'
+        '  "orders": [\n    {"sku": "A-102", "qty": 2},\n    {"sku": "B-77", "qty": 1}\n  ]\n}'
+    ),
+    "Hindi": "आज मौसम बहुत अच्छा है। हम शाम को पार्क में टहलने जाएंगे और फिर साथ में खाना खाएंगे।",
+    "emoji": "🎉🚀👋😊🔥👍🙏🎂🌧️☕",
+}

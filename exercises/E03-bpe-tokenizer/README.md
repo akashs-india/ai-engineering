@@ -3,7 +3,7 @@
 **Goal:** understand where tokens come from by training a byte-pair-encoding
 (BPE) tokenizer from scratch, then compare it with a real one.
 
-**Status:** steps 1-5 done (2026-12-19); step 6 next. Run any step with
+**Status:** done (2026-12-19), steps 1-6. Run any step with
 `python -m uv run python steps/<file>.py` (no API calls). Shared code: `steps/bpe.py`.
 
 ## Steps
@@ -41,6 +41,7 @@ decode, where garbage output comes from): https://claude.ai/artifact/LtPLJP4wsDa
 | 3b | Where � comes from in practice (demo, no predictions): max_tokens cut, chunking by token count, per-token display, naive streaming, invalid generation; Ã© is a codec error, not the tokenizer; [UNK] only without byte fallback |
 | 4 | Held-out tokens/word: bytes 5.73, vocab 500 2.67, 2k 1.70, 8k 1.40 (predicted 4.5/3.5/2.7). Diminishing returns (-0.97 then -0.30 per 4x). Regex pre-split: 0 tokens cross a word; 7,744 merges in 2.4s on 9,321 distinct chunks. Curly ’ breaks the 's rule |
 | 5 | Book tokenizer on other text, chars/token: book 4.04, modern prose 3.33, code 1.94, JSON 1.31, Hindi 0.39 (one token per BYTE, 0 Devanagari merges; the regex also cuts words at vowel signs), emoji 0.26. Indents = 2 tokens, not 1 |
+| 6 | Same texts in tiktoken. Chars/token ours / GPT-4 / GPT-4o: book 4.04 / 4.21 / 4.23, JSON 1.31 / 2.35 / 2.35, Hindi 0.39 / 0.99 / 3.46. Hindi vs English for the same message: 8.3x / 3.5x / 1.0x. Training data matters as much as vocab size |
 
 Learned so far:
 - Text -> IDs -> text is always lossless with a byte-level tokenizer; IDs -> text -> IDs
@@ -51,3 +52,6 @@ Learned so far:
   training and encoding: merges never join two words.
 - Price follows similarity to the training data. Text the tokenizer never saw
   falls back to bytes: Hindi 3 tokens per letter, emoji 4.
+- Real tokenizers differ mostly by training data, not algorithm. GPT-4o's bigger
+  vocab made Hindi 3.5x cheaper and left English unchanged. Always count tokens
+  with the target model's own tokenizer (Claude: count_tokens API).

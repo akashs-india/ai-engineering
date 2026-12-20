@@ -2,7 +2,7 @@
 
 A reference page, built from E04 (sampling by hand on `Qwen2.5-0.5B-Instruct`,
 CPU). Numbers marked *measured* are from my own runs; they illustrate scale, not
-benchmarks. Steps 5-6 (variety, prefill vs decode) still to add.
+benchmarks.
 
 ---
 
@@ -100,6 +100,46 @@ top-k 20 kept 20 → readable. Top-k 1 = greedy at any T.
 
 ---
 
+## Variety vs quality (*measured*, 10 samples per setting)
+
+| Setting | Distinct cat names | Rare tokens per 100-token story | Repeated 4-grams at 300 tokens (mean / worst) |
+|---|---|---|---|
+| greedy | 1 (Max ×10) | 0 | 34% / 34% |
+| T 0.7, k 20, p 0.8 | 4 (Max ×5) | 0 | 20% / 63% |
+| T 1.0, top-p 0.9 | 10 | 9.0 | 9% / 24% |
+| T 1.0, no cut | 9 (a third junk) | 20.2 | 2% / 13% |
+
+- One dial: more randomness = more variety **and** more junk; less = clean, samey, loops.
+- Top-p 0.9 halves junk vs no cut at no cost in variety.
+- **Loops are a length problem:** every setting was 0-2% at 100 tokens. Test at the
+  length you ship.
+- Report the spread: a 20% mean hid a 63% worst case. One sample decides nothing.
+
+---
+
+## Prefill, decode and the KV cache (*measured*, CPU float32)
+
+| Phase | What happens | Speed here |
+|---|---|---|
+| **Prefill** | whole prompt in one parallel pass | ~200 tokens/s (4.4 ms per token) |
+| **Decode** | one token per pass; re-reads all ~2 GB of weights each time | 4.7 tokens/s (~200 ms per token) |
+
+- Prefill is ~50× cheaper per token here, ~750× on the Claude API (E01: 150k vs 200
+  tokens/s). The ratio depends on hardware; prefill ≫ decode holds everywhere.
+- **Decode is memory-bound:** 2 GB of weights per token at ~0.18 s ≈ 11 GB/s. Smaller
+  number formats (bf16, int8, int4) speed up decode.
+- **KV cache:** keeps each token's attention keys/values so a decode pass only
+  processes the new token. Off: every step is a fresh prefill, cost grows with
+  length² (*measured:* 50 tokens 11.7× slower, identical output).
+- With the cache, per-token time stayed flat from 10 to 2,000 tokens of context.
+  Cache size = layers × 2 (K, V) × KV heads × head dim × bytes = 24 × 2 × 2 × 64 × 4
+  = **24 KB per token**. Grouped-query attention (2 KV heads vs 14 query heads) makes
+  it 7× smaller. At 100k tokens it would be 2.4 GB: more than the weights.
+- Same economics on APIs: input tokens (prefill) are priced lower than output
+  tokens (decode); prompt caching skips prefill for a repeated prefix.
+
+---
+
 ## Things that surprised me
 
 - The model predicts the next token of a **document**, not an answer:
@@ -111,6 +151,8 @@ top-k 20 kept 20 → readable. Top-k 1 = greedy at any T.
 - **Models ship sampling defaults.** Qwen's `generation_config.json`:
   T 0.7, top-k 20, top-p 0.8, `repetition_penalty` 1.1, which `generate()`
   applies even with `do_sample=False`. Check the config before comparing.
+- Without the KV cache my hand-written loops ran at ~3 tokens/s; generation
+  speed is mostly an engineering problem, not a model problem.
 - Current Claude models fix sampling (no `temperature`/`top_p`/`top_k`); control
   comes from prompts, effort and structured outputs.
 

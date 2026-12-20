@@ -3,9 +3,10 @@
 **Goal:** see how a model turns raw scores into the next token, by implementing
 the sampling strategies yourself on a small local model.
 
-**Status:** planned (Stage 1 internals slot). Needs a small model that runs on a
-laptop (for example `Qwen2.5-0.5B` or `SmolLM2-360M` via Hugging Face
-`transformers`).
+**Status:** steps 1-4 done (2026-12-20). Model: `Qwen/Qwen2.5-0.5B-Instruct` (494M
+parameters, float32, CPU; ~1 GB in the Hugging Face cache, outside the repo). Run any
+step with `python -m uv run python steps/<file>.py` (local, no API calls).
+Shared code: `steps/model.py`.
 
 ## Steps
 | Step | What | Concept |
@@ -30,4 +31,20 @@ laptop (for example `Qwen2.5-0.5B` or `SmolLM2-360M` via Hugging Face
   across requests.
 
 ## Results
-_To fill in._
+Each step file holds predictions and a RUN LOG.
+
+| Step | Result |
+|---|---|
+| 1 | 'The capital of France is' -> ' Paris' 30.2% (predicted 75%); the rest is other ways to continue the text (' ______' 12.3%, ':\n', ' located'). 90% of probability = 25 tokens here vs 263 for 'My favourite food is'. One forward pass predicts at every position |
+| 2 | Greedy by hand: deterministic (2 runs identical), no loops at 50 tokens, but 34% / 42% repeated 4-grams at 300 (France ends in an exact cycle). Raw France text fluent but false; chat format gives 'Paris.' at 99% and stops. Qwen ships repetition_penalty 1.1, temp 0.7, top_p 0.8, top_k 20 |
+| 3 | Temperature + sampling. 1,000 first-token draws: T=0.2 985 Paris / 2 distinct; T=1.0 305 / 92; T=1.5 111 / 413. Stories: 0.7 readable but two runs split at token 5; 1.0 wanders; 1.5 breaks at token 4 and drifts into Chinese/Arabic. Interactive chart: https://claude.ai/artifact/WyeN7ZYDCfH6N6ktmFU9kU |
+| 4 | Top-k / top-p by hand (temperature first, then cut). At T=1.5: top-k 20 readable (5-7 rare tokens of 50) but top-p 0.9 keeps 4,612-63,000 tokens and is word salad. Qwen default (T 0.7, k 20, p 0.8) keeps ~2 tokens per step: 0 rare tokens, bland. top-k 1 = greedy |
+
+Learned so far (cheat sheet: [learnings/sampling.md](../../learnings/sampling.md)):
+- The model outputs scores for every token at every position; generation reads only
+  the last row, picks one token, appends it and runs again.
+- Temperature moves probability from lower-scored to higher-scored tokens (T < 1) or
+  back into the tail (T > 1). Only gaps between scores matter.
+- Greedy loops; sampling drifts. Production defaults combine T + top-k + top-p.
+- Temperature is applied before the cut, so top-p fails after a high T; top-k doesn't.
+- Prompt format matters more than decoding: chat format took ' Paris' from 30% to 99%.

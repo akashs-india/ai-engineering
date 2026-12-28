@@ -17,7 +17,7 @@ This is E02's learning goal on a real problem: **typed extraction with structure
 outputs, correctness beyond the schema, and the first eval.**
 
 **Status:** steps 1-4 and 6 done on synthetic data (run-time loop, first eval, champion vs challenger
-with a gate); step 5 (.pptx + feedback) next. No real data for now: E02 is finished on synthetic data.
+with a gate); step 5 (.pptx + feedback) dropped as low priority (2026-12-27). No real data for now: E02 is finished on synthetic data.
 
 ## Steps
 | Step | File | What | E02 concept | Status |

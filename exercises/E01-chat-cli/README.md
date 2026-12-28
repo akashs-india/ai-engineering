@@ -4,17 +4,18 @@
 stop reasons, cost, latency) by building a chat CLI on the raw API, without a
 framework.
 
-**Status:** in progress. Steps 1, 4, 5 and 6 done on the Claude API (`claude-haiku-5-5`).
-The second provider (Foundry) follows after Dec 6.
+**Status:** done (2026-12-27) on the Claude API (`claude-haiku-5-5`): steps 1, 4-8b.
+The second provider (Foundry, steps 1b and 3) was dropped as low priority: the
+concepts were covered on one API, and `providers.py` stays as written, untested.
 
 ## Steps
 
 | Step | File | What it shows | Status |
 |---|---|---|---|
 | 1 | [`steps/01_first_call.py`](steps/01_first_call.py) | One raw call: response fields, hidden thinking, truncation | ✅ |
-| 1b | [`steps/01b_first_call_foundry.py`](steps/01b_first_call_foundry.py) | The same call on Foundry (OpenAI-style API, Entra ID auth) | after Dec 6 |
-| 2 | [`steps/providers.py`](steps/providers.py) | A provider-neutral interface (Claude + Foundry): normalised stop reasons and token counts | written |
-| 3 | [`steps/03_compare_providers.py`](steps/03_compare_providers.py) | The same chat on every provider; runs Claude now, Foundry after Dec 6 | ready |
+| 1b | [`steps/01b_first_call_foundry.py`](steps/01b_first_call_foundry.py) | The same call on Foundry (OpenAI-style API, Entra ID auth) | skipped |
+| 2 | [`steps/providers.py`](steps/providers.py) | A provider-neutral interface (Claude + Foundry): normalised stop reasons and token counts | written, untested on Foundry |
+| 3 | [`steps/03_compare_providers.py`](steps/03_compare_providers.py) | The same chat on every provider; runs Claude now, Foundry after Dec 6 | skipped |
 | 4 | [`steps/04_multi_turn.py`](steps/04_multi_turn.py) | Multi-turn chat: the history is resent, input grows | ✅ |
 | 5 | [`steps/05_streaming.py`](steps/05_streaming.py) | Streaming, time to first token, prefill vs decode | ✅ |
 | 5b | [`steps/05b_display_experiment.py`](steps/05b_display_experiment.py) | Does summarized thinking change thinking tokens or latency? 20 runs per setting, permutation test | ✅ |

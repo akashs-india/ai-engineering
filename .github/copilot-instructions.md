@@ -19,6 +19,9 @@ This repo is public. It may be opened on a work machine, so:
 
 ## Layout
 
+- Before working on an exercise, read its `CONTEXT.md` if it has one: the
+  session-to-session handoff (state, open items, how the owner works).
+
 - `exercises/E<NN>-<name>/`: one exercise each, its own `pyproject.toml` (uv),
   `.env.example`, `README.md` (goal, steps table, facts, results) and `steps/`.
 - `learnings/`: reference pages that outlive one exercise.
